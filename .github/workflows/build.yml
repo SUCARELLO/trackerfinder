@@ -1,0 +1,23 @@
+name: build-ipa
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v6
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - run: |
+          xcodebuild -project TrackerFinder.xcodeproj -target TrackerFinder \
+            -configuration Release -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/build" build
+      - run: |
+          mkdir Payload
+          cp -R build/Release-iphoneos/TrackerFinder.app Payload/
+          zip -r TrackerFinder.ipa Payload
+      - uses: actions/upload-artifact@v6
+        with:
+          name: TrackerFinder-ipa
+          path: TrackerFinder.ipa
