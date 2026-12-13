@@ -1,0 +1,16 @@
+name: TrackerFinder
+targets:
+  TrackerFinder:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [Sources]
+    info:
+      path: Info.plist
+      properties:
+        NSBluetoothAlwaysUsageDescription: Serve per trovare e far suonare i tracker vicini.
+        UILaunchScreen: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: it.esempio.trackerfinder
+        SWIFT_VERSION: "5.0"
