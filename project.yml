@@ -4,7 +4,7 @@ targets:
     type: application
     platform: iOS
     deploymentTarget: "17.0"
-    sources: [Sources]
+    sources: [App.swift, Scanner.swift]
     info:
       path: Info.plist
       properties:
